@@ -16,5 +16,12 @@ pipeline {
                 }
             }
         }
+        stage('Deployer') {
+            steps {
+                withCredentials([string(credentialsId: 'render-hook', variable: 'HOOK')]) {
+                    bat 'curl -f -X POST "%HOOK%"'
+                }
+            }
+        }
     }
 }
