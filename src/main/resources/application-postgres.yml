@@ -1,9 +1,13 @@
+
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5433/yobalema_db
-    username: yobalema
-    password: yobalema_pass
+    username: ${DB_USERNAME:yobalema}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+    open-in-view: false
