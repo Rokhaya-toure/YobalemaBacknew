@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: yobalema-postgres
+    environment:
+      POSTGRES_DB: yobalema_db
+      POSTGRES_USER: yobalema
+      POSTGRES_PASSWORD: yobalema_pass
+    ports: ["5432:5432"]
+    volumes: [postgres_data:/var/lib/postgresql/data]
+volumes:
+  postgres_data:

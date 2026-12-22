@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/yobalema_db
+    username: yobalema
+    password: yobalema_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

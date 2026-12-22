@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: yobalema-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5433/yobalema_db
+    username: yobalema
+    password: yobalema_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  cors-origin: http://localhost:4200
+  jwt:
+    secret: yobalema-secret-key-change-me-in-production-0123456789
+    expiration-ms: 86400000
+    refresh-expiration-ms: 604800000
